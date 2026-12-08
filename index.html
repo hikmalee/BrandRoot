@@ -163,6 +163,53 @@ button.card{display:block;width:100%;text-align:left}
 .onboard-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:24px;opacity:.88;box-shadow:0 14px 32px #1c083355}
 .art .float{z-index:1}
 .work img{width:100%;height:100%;object-fit:cover}
+/* PORTFOLIO UPLOAD */
+
+.portfolio-grid .portfolio-item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.portfolio-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  background: #250b3d;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.portfolio-add {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  border: 2px dashed #b4ee2e;
+  border-radius: 14px;
+  background: rgba(180,238,46,.07);
+  color: white;
+  cursor: pointer;
+  text-align: center;
+}
+
+.portfolio-add span {
+  color: #b4ee2e;
+  font-size: 30px;
+}
+
+.portfolio-add small {
+  font-size: 10px;
+  opacity: .7;
+}
 </style>
 </head>
 <body>
@@ -235,6 +282,16 @@ function freshState(){return{
  rate:{stars:0,text:'',perf:0,ontime:'',tags:[]},
  modal:null};}
 let S=freshState(),timer=null,splashT=null,uid=0;
+
+// Memuat foto portofolio yang pernah disimpan
+try {
+  S.fl.portfolio = JSON.parse(
+    localStorage.getItem('brandroot_portfolio') || '[]'
+  );
+} catch(e) {
+  S.fl.portfolio = [];
+}
+
 const FILES={};
 
 const D=()=>DESIGNERS[S.did];
@@ -440,7 +497,44 @@ rating:()=>{const o=order(),d=DESIGNERS[o.did],k=o.type==='kontrak',r=S.rate;
 profile:()=>{const u=isUMKM();
  return `${header('Profil & Pengaturan','',true)}<div class="body stack"><div class="card vio center">${avatar(u?1:2,82)}<div style="font-weight:700;font-size:17px;margin-top:8px">${esc(u?S.user.biz:S.fl.name)}</div><span class="tag lime">${u?'UMKM':'Creator'}</span></div>
  <h2>Akun</h2>${u?field('Nama pemilik','user.name')+field('Email','user.email',{type:'email'})+field('Nomor HP','user.phone',{type:'tel'}):field('Nama akun','fl.name')+field('Email','fl.email',{type:'email'})+field('Nomor HP','fl.phone',{type:'tel'})}
- <h2>${u?'Identitas usaha':'Portofolio'}</h2>${u?field('Nama usaha','user.biz')+select('Bidang usaha','user.field',['Kuliner','Fesyen','Kriya','Kecantikan','Jasa','Lainnya'])+field('Kota','user.city')+area('Tentang usaha','user.about','Ceritakan usahamu'):field('Keahlian utama','fl.skill')+field('Tautan portofolio','fl.link')+field('Kota','fl.city')+area('Tentang saya','fl.about','Ceritakan keahlianmu')+`<div class="grid3">${[0,1,2].map(i=>`<button class="work" data-act="viewWork" data-arg="${i}" aria-label="Lihat karya">${photoArt(i,'Karya '+(i+1))}</button>`).join('')}</div>`}
+ <h2>${u?'Identitas usaha':'Portofolio'}</h2>${u?field('Nama usaha','user.biz')+select('Bidang usaha','user.field',['Kuliner','Fesyen','Kriya','Kecantikan','Jasa','Lainnya'])+field('Kota','user.city')+area('Tentang usaha','user.about','Ceritakan usahamu'):field('Keahlian utama','fl.skill')+field('Tautan portofolio','fl.link')+field('Kota','fl.city')+area('Tentang saya','fl.about','Ceritakan keahlianmu')+`<div class="grid3 portfolio-grid">
+
+  ${[0,1,2].map(i=>`
+    <button class="work"
+      data-act="viewWork"
+      data-arg="${i}">
+      ${photoArt(i,'Karya '+(i+1))}
+    </button>
+  `).join('')}
+
+  ${(S.fl.portfolio || []).map((p,i)=>`
+    <div class="portfolio-item">
+      <img src="${p.url}" alt="${p.name}"
+        style="width:100%;height:100%;object-fit:cover">
+
+      <button class="portfolio-remove"
+        data-act="removePortfolio"
+        data-arg="${i}">
+        ×
+      </button>
+    </div>
+  `).join('')}
+
+  <label class="portfolio-add" for="portfolioPicker">
+    <span>＋</span>
+    <b>Tambah Foto</b>
+    <small>JPG, PNG, WEBP</small>
+  </label>
+
+  <input
+    type="file"
+    id="portfolioPicker"
+    accept="image/*"
+    multiple
+    hidden
+  >
+
+</div>`}
  <button class="btn" data-act="saveProfile">Simpan perubahan</button>
  <h2>Preferensi aplikasi</h2><div class="card stack">${toggle('Notifikasi proyek','prefs.notif')}${toggle('Ringkasan lewat email','prefs.email')}${toggle('Suara pesan masuk','prefs.sound')}</div>
  <button class="btn sec" data-act="switchRole">${ic('repeat')}Beralih ke ${u?'Creator':'UMKM'}</button><button class="btn line" data-act="logout">${ic('out')}Keluar</button></div>${nav()}`;}
@@ -535,6 +629,17 @@ const A={
  switchRole:()=>{setRole(isUMKM()?'Creator':'umkm');S.history=[];go(home(),{back:true});toast('Sekarang sebagai '+(isUMKM()?'UMKM':'Creator'))},
  asUMKM:()=>{setRole('umkm');S.did=order().did;render()},
  saveProfile:()=>{S.orders.forEach(o=>o.client=S.user.biz);render();toast('Perubahan disimpan')},
+ removePortfolio:a=>{
+  S.fl.portfolio.splice(Number(a),1);
+
+  localStorage.setItem(
+    'brandroot_portfolio',
+    JSON.stringify(S.fl.portfolio)
+  );
+
+  render();
+  toast('Foto berhasil dihapus');
+},
  toggle:a=>{set(a,!get(a));render()},
  notif:()=>{S.modal={type:'notif'};render()},
  cat:a=>{S.cat=a;render()},
@@ -636,6 +741,63 @@ function bind(e){
 }
 document.addEventListener('input',bind);
 document.addEventListener('change',bind);
+document.addEventListener('change', function(e){
+
+  if(e.target.id !== 'portfolioPicker') return;
+
+  const files = Array.from(e.target.files);
+  const current = S.fl.portfolio || [];
+  const maxPhotos = 12;
+
+  if(current.length + files.length > maxPhotos){
+    toast('Maksimal 12 foto tambahan');
+    return;
+  }
+
+  files.forEach(file=>{
+
+    if(!file.type.startsWith('image/')){
+      toast('File harus berupa gambar');
+      return;
+    }
+
+    if(file.size > 1024 * 1024){
+      toast('Ukuran foto maksimal 1 MB');
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event){
+
+      const photo = {
+        name: file.name,
+        url: event.target.result
+      };
+
+      S.fl.portfolio = S.fl.portfolio || [];
+      S.fl.portfolio.push(photo);
+
+      try {
+        localStorage.setItem(
+          'brandroot_portfolio',
+          JSON.stringify(S.fl.portfolio)
+        );
+      } catch(error) {
+        S.fl.portfolio.pop();
+        toast('Penyimpanan browser penuh');
+        return;
+      }
+
+      render();
+      toast('Foto berhasil ditambahkan');
+    };
+
+    reader.readAsDataURL(file);
+
+  });
+
+});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.dataset.form!=='chat')return;const t=S.draft.trim();if(!t)return;pushMsg({from:S.role,text:t});S.draft='';render();$('#msg').focus();reply();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(S.modal)A.close();A.closeHelper()}if(e.key==='Enter'&&S.screen==='auth'&&e.target.tagName==='INPUT')A.submitAuth()});
 setInterval(()=>{$('#clock').textContent=jam()},15000);
