@@ -308,11 +308,11 @@ onboarding:()=>{const s=S.slide;
 auth:()=>{const reg=S.authTab==='daftar',e=S.authErr;
  return `<div class="body stack" style="padding-top:12px"><div class="center" style="display:flex;flex-direction:column"><img class="logo" src="${LOGO}" alt="Logo BrandRoot" width="92" height="92"><div class="big" style="font-size:22px">${reg?'Buat akun baru':'Selamat datang kembali'}</div><p class="mut">Build Strong Roots. Grow Your Brand.</p></div>
  <div class="seg">${['masuk','daftar'].map(t=>`<button class="${S.authTab===t?'on':''}" data-act="authTab" data-arg="${t}">${t==='masuk'?'Masuk':'Daftar'}</button>`).join('')}</div>
- <b>Saya adalah</b><div class="grid2">${[['umkm','UMKM','Cari jasa desain'],['freelancer','Freelancer','Tawarkan jasa desain']].map(([r,n,d])=>`<button class="card ${S.role===r?'lime':''}" data-act="role" data-arg="${r}" aria-pressed="${S.role===r}"><b>${n}</b><div class="mut">${d}</div></button>`).join('')}</div>
+ <b>Saya adalah</b><div class="grid2">${[['umkm','UMKM','Cari jasa desain'],['Creator','Creator','Tawarkan jasa desain']].map(([r,n,d])=>`<button class="card ${S.role===r?'lime':''}" data-act="role" data-arg="${r}" aria-pressed="${S.role===r}"><b>${n}</b><div class="mut">${d}</div></button>`).join('')}</div>
  ${reg?field(isUMKM()?'Nama usaha':'Nama akun','auth.name',{ph:isUMKM()?'Contoh: Kopi Senja':'Contoh: Nadia Putri',err:e.name}):''}
  ${field('Email','auth.email',{type:'email',ph:'nama@email.com',err:e.email,attr:'autocomplete="email"'})}
  ${field('Kata sandi','auth.password',{type:'password',ph:'Minimal 6 karakter',err:e.password})}
- <button class="btn" data-act="submitAuth">${reg?'Daftar':'Masuk'} sebagai ${isUMKM()?'UMKM':'Freelancer'}</button>
+ <button class="btn" data-act="submitAuth">${reg?'Daftar':'Masuk'} sebagai ${isUMKM()?'UMKM':'Creator'}</button>
  <button class="btn line" data-act="demo">Pakai akun demo</button></div>`;},
 
 home:()=>`<div class="top"><button data-act="to" data-arg="profile" aria-label="Profil">${avatar(1,42)}</button><div class="grow"><div class="mut">Halo,</div><b>${esc(S.user.biz)}</b></div><button class="ib" data-act="notif" aria-label="Notifikasi">${ic('bell')}</button></div>
@@ -372,7 +372,7 @@ orders:()=>{const l=S.orders.filter(o=>o.type===S.otab);return `${header('Proyek
 dashboard:()=>{const l=S.orders.filter(o=>o.type===S.tab);
  const paid=o=>o.type==='satuan'?[o.done?o.price:0,o.done?0:o.price]:o.terms.reduce((a,t)=>t.status==='selesai'?[a[0]+t.price,a[1]]:['dikerjakan','ditinjau'].includes(t.status)?[a[0],a[1]+t.price]:a,[0,0]);
  const [inc,hold]=S.orders.reduce((a,o)=>{const p=paid(o);return[a[0]+p[0],a[1]+p[1]]},[0,0]);
- return `<div class="top"><button data-act="to" data-arg="profile" aria-label="Profil">${avatar(2,42)}</button><div class="grow"><div class="mut">Dasbor Freelancer</div><b>${esc(S.fl.name)}</b></div><button class="ib" data-act="notif" aria-label="Notifikasi">${ic('bell')}</button></div><div class="body stack">
+ return `<div class="top"><button data-act="to" data-arg="profile" aria-label="Profil">${avatar(2,42)}</button><div class="grow"><div class="mut">Dasbor Creator</div><b>${esc(S.fl.name)}</b></div><button class="ib" data-act="notif" aria-label="Notifikasi">${ic('bell')}</button></div><div class="body stack">
  <div class="card lime"><div class="mut">Pendapatan cair</div><div class="big">${rp(inc)}</div><div class="row between" style="margin-top:8px"><span>Dana ditahan: <b>${rp(hold)}</b></span><span>${S.orders.filter(o=>!o.done).length} proyek aktif</span></div></div>
  ${toggle('Terima pesanan baru','fl.open',S.fl.open?'Profilmu tampil tersedia':'Profilmu ditandai sibuk')}
  <div class="seg">${[['satuan','Pesanan Satuan'],['kontrak','Kontrak Aktif']].map(([v,n])=>`<button class="${S.tab===v?'on':''}" data-act="ftab" data-arg="${v}">${n} (${S.orders.filter(o=>o.type===v&&!o.done).length})</button>`).join('')}</div>
@@ -438,12 +438,12 @@ rating:()=>{const o=order(),d=DESIGNERS[o.did],k=o.type==='kontrak',r=S.rate;
  <div class="foot stack">${k?`<button class="btn sec" data-act="renew">${ic('repeat')}Perpanjang Kontrak</button>`:''}<button class="btn" data-act="sendReview">Kirim ulasan</button></div>`;},
 
 profile:()=>{const u=isUMKM();
- return `${header('Profil & Pengaturan','',true)}<div class="body stack"><div class="card vio center">${avatar(u?1:2,82)}<div style="font-weight:700;font-size:17px;margin-top:8px">${esc(u?S.user.biz:S.fl.name)}</div><span class="tag lime">${u?'UMKM':'Freelancer'}</span></div>
+ return `${header('Profil & Pengaturan','',true)}<div class="body stack"><div class="card vio center">${avatar(u?1:2,82)}<div style="font-weight:700;font-size:17px;margin-top:8px">${esc(u?S.user.biz:S.fl.name)}</div><span class="tag lime">${u?'UMKM':'Creator'}</span></div>
  <h2>Akun</h2>${u?field('Nama pemilik','user.name')+field('Email','user.email',{type:'email'})+field('Nomor HP','user.phone',{type:'tel'}):field('Nama akun','fl.name')+field('Email','fl.email',{type:'email'})+field('Nomor HP','fl.phone',{type:'tel'})}
  <h2>${u?'Identitas usaha':'Portofolio'}</h2>${u?field('Nama usaha','user.biz')+select('Bidang usaha','user.field',['Kuliner','Fesyen','Kriya','Kecantikan','Jasa','Lainnya'])+field('Kota','user.city')+area('Tentang usaha','user.about','Ceritakan usahamu'):field('Keahlian utama','fl.skill')+field('Tautan portofolio','fl.link')+field('Kota','fl.city')+area('Tentang saya','fl.about','Ceritakan keahlianmu')+`<div class="grid3">${[0,1,2].map(i=>`<button class="work" data-act="viewWork" data-arg="${i}" aria-label="Lihat karya">${photoArt(i,'Karya '+(i+1))}</button>`).join('')}</div>`}
  <button class="btn" data-act="saveProfile">Simpan perubahan</button>
  <h2>Preferensi aplikasi</h2><div class="card stack">${toggle('Notifikasi proyek','prefs.notif')}${toggle('Ringkasan lewat email','prefs.email')}${toggle('Suara pesan masuk','prefs.sound')}</div>
- <button class="btn sec" data-act="switchRole">${ic('repeat')}Beralih ke ${u?'Freelancer':'UMKM'}</button><button class="btn line" data-act="logout">${ic('out')}Keluar</button></div>${nav()}`;}
+ <button class="btn sec" data-act="switchRole">${ic('repeat')}Beralih ke ${u?'Creator':'UMKM'}</button><button class="btn line" data-act="logout">${ic('out')}Keluar</button></div>${nav()}`;}
 };
 function step(i,state,title,sub,last){return `<div class="step ${state}"><div class="rail"><span class="dot">${state==='done'?'✓':i+1}</span>${last?'':'<b></b>'}</div><div class="txt"><b>${title}</b><div class="mut">${sub}</div></div></div>`;}
 const ctrl=(a,i,l,on)=>`<button class="ctrl ${on?'on':''}" data-act="callTog" data-arg="${a}" aria-pressed="${!!on}"><i>${ic(i)}</i>${l}</button>`;
@@ -501,7 +501,7 @@ function download(url,name){const a=document.createElement('a');a.href=url;a.dow
 
 /* ---------- chat ---------- */
 function pushMsg(m){(S.chats[S.did]||=[]).push({...m,time:jam()});}
-const REPLIES={umkm:['Siap Kak, saya catat ya.','Baik, nanti saya kirim pratinjaunya.','Oke! Ada tambahan lain?'],freelancer:['Oke, terima kasih infonya.','Sip, saya tunggu hasilnya ya.','Baik, sudah sesuai.']};
+const REPLIES={umkm:['Siap Kak, saya catat ya.','Baik, nanti saya kirim pratinjaunya.','Oke! Ada tambahan lain?'],Creator:['Oke, terima kasih infonya.','Sip, saya tunggu hasilnya ya.','Baik, sudah sesuai.']};
 function reply(text){const did=S.did,from=isUMKM()?'fl':'umkm',r=REPLIES[S.role];
  setTimeout(()=>{(S.chats[did]||=[]).push({from,text:text||r[(S.chats[did]||[]).length%r.length],time:jam()});if(S.screen==='chat'&&S.did===did){const sheet=S.modal;if(!sheet){const typing=document.activeElement?.id==='msg';render();if(typing)$('#msg').focus();}}},1100);}
 
@@ -516,7 +516,7 @@ function createOrder(){
  (S.chats[S.did]||=[]).push({from:'fl',text:`Halo! Pesanan ${id} sudah masuk. Terima kasih ya.`,time:jam()});
 }
 function openOrder(id){S.oid=id;const o=order();S.did=o.did;S.payTerm=null;go('tracking');}
-function setRole(r){S.role=r;if(r==='freelancer')S.did=0;}
+function setRole(r){S.role=r;if(r==='Creator')S.did=0;}
 
 const A={
  back,to:a=>{if(a==='rating')S.rate={stars:0,text:'',perf:0,ontime:'',tags:[]};go(a)},
@@ -532,7 +532,7 @@ const A={
   const p=isUMKM()?S.user:S.fl;p.email=a.email;if(S.authTab==='daftar'){if(isUMKM()){S.user.biz=a.name.trim();S.orders.forEach(o=>o.client=S.user.biz)}else S.fl.name=a.name.trim();}
   go(home(),{reset:true,back:true});toast('Selamat datang di BrandRoot')},
  logout:()=>{S.auth={name:'',email:'',password:''};S.history=[];go('auth',{back:true})},
- switchRole:()=>{setRole(isUMKM()?'freelancer':'umkm');S.history=[];go(home(),{back:true});toast('Sekarang sebagai '+(isUMKM()?'UMKM':'Freelancer'))},
+ switchRole:()=>{setRole(isUMKM()?'Creator':'umkm');S.history=[];go(home(),{back:true});toast('Sekarang sebagai '+(isUMKM()?'UMKM':'Creator'))},
  asUMKM:()=>{setRole('umkm');S.did=order().did;render()},
  saveProfile:()=>{S.orders.forEach(o=>o.client=S.user.biz);render();toast('Perubahan disimpan')},
  toggle:a=>{set(a,!get(a));render()},
@@ -589,7 +589,7 @@ const JUMPS=[['Coba alur lengkap',[['f:satuan','▶ Alur pesanan satuan'],['f:ko
  ['1. Pembuka & akun',[['splash','Splash'],['onboarding','Onboarding'],['auth','Masuk / Daftar'],['profile','Profil & Pengaturan']]],
  ['2. Eksplorasi',[['home','Home & Explore'],['designer','Profil Desainer'],['contract','Penawaran Kontrak']]],
  ['3. Pemesanan',[['brief','Design Brief'],['checkout','Checkout']]],
- ['4. Proyek',[['dashboard','Dashboard Freelancer'],['t:satuan','Lacak pesanan satuan'],['t:kontrak','Milestone kontrak']]],
+ ['4. Proyek',[['dashboard','Dashboard Creator'],['t:satuan','Lacak pesanan satuan'],['t:kontrak','Milestone kontrak']]],
  ['5. Komunikasi',[['chat','Chat'],['m:attach','Menu lampiran'],['voice','Voice Call'],['video','Video Call']]],
  ['6. Penyelesaian',[['f:akhirS','Review hasil'],['r:satuan','Rating satuan'],['r:kontrak','Rating kontrak']]]];
 function ensure(type){
@@ -599,7 +599,7 @@ function ensure(type){
 }
 function jump(a){
  S.payTerm=null;S.history=[];const[p,t]=a.split(':');
- if(a==='dashboard')setRole('freelancer');else if(!['splash','onboarding','auth','profile','chat','voice','video','t:satuan','t:kontrak','m:attach'].includes(a))setRole('umkm');
+ if(a==='dashboard')setRole('Creator');else if(!['splash','onboarding','auth','profile','chat','voice','video','t:satuan','t:kontrak','m:attach'].includes(a))setRole('umkm');
  S.history=[home()];
  if(a==='f:satuan'){S.type='satuan';S.did=0;S.pkg=1;S.renewOf=null;go('designer',{back:true});return toast('Pilih paket, isi brief, bayar, lalu lacak sampai rating')}
  if(a==='f:kontrak'){S.type='kontrak';S.did=1;S.renewOf=null;go('designer',{back:true});return toast('Tinjau kontrak, isi brief, bayar Termin 1, lalu lacak')}
@@ -614,7 +614,7 @@ function jump(a){
  go(a,{back:true});
 }
 function helper(){
- $('#helper').innerHTML=`<div class="row between"><h3>Panel Uji Prototype</h3><button data-act="closeHelper" aria-label="Tutup panel">${ic('x')}</button></div><p class="mut">Peran aktif: <b>${isUMKM()?'UMKM':'Freelancer'}</b></p><button class="btn sm sec" style="margin-top:8px" data-act="switchRole">Ganti peran</button> <button class="btn sm line" data-act="restart">Ulang dari awal</button>${JUMPS.map(([h,l])=>`<h4>${h}</h4>${l.map(([v,n])=>`<button class="q ${S.screen===v?'on':''}" data-act="jump" data-arg="${v}">${n}</button>`).join('')}`).join('')}`;
+ $('#helper').innerHTML=`<div class="row between"><h3>Panel Uji Prototype</h3><button data-act="closeHelper" aria-label="Tutup panel">${ic('x')}</button></div><p class="mut">Peran aktif: <b>${isUMKM()?'UMKM':'Creator'}</b></p><button class="btn sm sec" style="margin-top:8px" data-act="switchRole">Ganti peran</button> <button class="btn sm line" data-act="restart">Ulang dari awal</button>${JUMPS.map(([h,l])=>`<h4>${h}</h4>${l.map(([v,n])=>`<button class="q ${S.screen===v?'on':''}" data-act="jump" data-arg="${v}">${n}</button>`).join('')}`).join('')}`;
 }
 A.restart=()=>{stopTimers();$('.helperwrap').classList.remove('open');S=freshState();go('splash',{back:true})};
 
