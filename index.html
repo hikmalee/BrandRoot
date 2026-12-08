@@ -238,6 +238,18 @@ function avatar(seed,size=44,cls=''){
  const src=`${photos[((seed%5)+5)%5]}.jpg`;
  return `<img class="ava av ${cls}" src="${src}" width="${size}" height="${size}" alt="Foto profil" loading="lazy" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover">`;
 }
+// FOTO PROFIL KHUSUS UMKM
+function businessAvatar(size=44,cls=''){
+  return `<img
+    class="ava ${cls}"
+    src="owner-coffee.jpg"
+    width="${size}"
+    height="${size}"
+    alt="Foto profil UMKM"
+    loading="lazy"
+    style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover"
+  >`;
+}
 function art(i,label='BR'){
  const t=esc(String(label).slice(0,14));
  const v=[
@@ -356,7 +368,7 @@ splash:()=>`<div class="hero splash center"><img class="logo" src="${LOGO}" alt=
 
 onboarding:()=>{const s=S.slide;
  const arts=[
-  `<div class="float" style="background:var(--lime);color:var(--ink);left:0;top:26px;width:190px;transform:rotate(-6deg)">${avatar(1,48)}<b style="display:block;margin-top:8px">Kopi Senja</b>Butuh logo baru</div><div class="float" style="background:var(--bg2);right:0;top:120px;width:180px;transform:rotate(5deg)">${avatar(2,48)}<b style="display:block;margin-top:8px">Nadia Putri</b>★ 4,9 · Desainer</div>`,
+  `<div class="float" style="background:var(--lime);color:var(--ink);left:0;top:26px;width:190px;transform:rotate(-6deg)">${businessAvatar(48)}<b style="display:block;margin-top:8px">Kopi Senja</b>Butuh logo baru</div><div class="float" style="background:var(--bg2);right:0;top:120px;width:180px;transform:rotate(5deg)">${avatar(2,48)}<b style="display:block;margin-top:8px">Nadia Putri</b>★ 4,9 · Desainer</div>`,
   `<div class="float" style="background:var(--bg2);left:6px;right:40px;top:30px;transform:rotate(-3deg)">${['Pilih paket','Isi brief','Bayar aman'].map((t,i)=>`<div class="row" style="padding:7px 0"><span class="tag lime">${i+1}</span>${t}</div>`).join('')}</div><div class="float" style="background:var(--lime);color:var(--ink);right:4px;bottom:14px;transform:rotate(6deg)"><b>Pesanan diterima ✓</b></div>`,
   `<div class="float" style="background:var(--lime);color:var(--ink);left:10px;right:10px;top:40px"><b>Kontrak 6 bulan</b><div class="big">4/6</div><div class="bar" style="background:#1c083333"><i style="width:66%;background:var(--ink)"></i></div></div><div class="float" style="background:var(--bg2);left:40px;right:0;top:182px;transform:rotate(4deg)"><b>Termin 5</b><div class="mut">12 desain per bulan</div></div>`];
  const t=[['Temukan <em>desainer</em> untuk UMKM-mu','Hubungkan usahamu dengan desainer lepas yang paham kebutuhan merek lokal.'],['Pesan desain <em>tanpa ribet</em>','Pilih paket, tulis brief, bayar, lalu pantau progresnya di satu tempat.'],['Tumbuh lewat <em>kerja sama</em> jangka panjang','Kontrak bulanan dengan termin jelas supaya merekmu konsisten.']][s];
@@ -380,7 +392,7 @@ auth:()=>{const reg=S.authTab==='daftar',e=S.authErr;
  <button class="btn" data-act="submitAuth">${reg?'Daftar':'Masuk'} sebagai ${isUMKM()?'UMKM':'Creator'}</button>
  <button class="btn line" data-act="demo">Pakai akun demo</button></div>`;},
 
-home:()=>`<div class="top"><button data-act="to" data-arg="profile" aria-label="Profil">${avatar(1,42)}</button><div class="grow"><div class="mut">Halo,</div><b>${esc(S.user.biz)}</b></div><button class="ib" data-act="notif" aria-label="Notifikasi">${ic('bell')}</button></div>
+home:()=>`<div class="top"><button data-act="to" data-arg="profile" aria-label="Profil">${businessAvatar(42)}</button><div class="grow"><div class="mut">Halo,</div><b>${esc(S.user.biz)}</b></div><button class="ib" data-act="notif" aria-label="Notifikasi">${ic('bell')}</button></div>
  <div class="body"><div class="big" style="font-size:25px;margin-bottom:12px">Cari desain untuk<br>usahamu</div>
  <label class="field row" style="padding:12px 14px">${ic('search')}<input data-bind="q" value="${esc(S.q)}" placeholder="Cari desainer, jasa, atau kota" aria-label="Pencarian"></label>
  <div class="chips" style="margin:12px 0">${CATS.map(c=>`<button class="chip ${S.cat===c?'on':''}" data-act="cat" data-arg="${c}">${c}</button>`).join('')}</div>
@@ -503,7 +515,7 @@ rating:()=>{const o=order(),d=DESIGNERS[o.did],k=o.type==='kontrak',r=S.rate;
  <div class="foot stack">${k?`<button class="btn sec" data-act="renew">${ic('repeat')}Perpanjang Kontrak</button>`:''}<button class="btn" data-act="sendReview">Kirim ulasan</button></div>`;},
 
 profile:()=>{const u=isUMKM();
- return `${header('Profil & Pengaturan','',true)}<div class="body stack"><div class="card vio center">${avatar(u?1:2,82)}<div style="font-weight:700;font-size:17px;margin-top:8px">${esc(u?S.user.biz:S.fl.name)}</div><span class="tag lime">${u?'UMKM':'Creator'}</span></div>
+ return `${header('Profil & Pengaturan','',true)}<div class="body stack"><div class="card vio center">${u?businessAvatar(82):avatar(2,82)}<div style="font-weight:700;font-size:17px;margin-top:8px">${esc(u?S.user.biz:S.fl.name)}</div><span class="tag lime">${u?'UMKM':'Creator'}</span></div>
  <h2>Akun</h2>${u?field('Nama pemilik','user.name')+field('Email','user.email',{type:'email'})+field('Nomor HP','user.phone',{type:'tel'}):field('Nama akun','fl.name')+field('Email','fl.email',{type:'email'})+field('Nomor HP','fl.phone',{type:'tel'})}
  <h2>${u?'Identitas usaha':'Portofolio'}</h2>${u?field('Nama usaha','user.biz')+select('Bidang usaha','user.field',['Kuliner','Fesyen','Kriya','Kecantikan','Jasa','Lainnya'])+field('Kota','user.city')+area('Tentang usaha','user.about','Ceritakan usahamu'):field('Keahlian utama','fl.skill')+field('Tautan portofolio','fl.link')+field('Kota','fl.city')+area('Tentang saya','fl.about','Ceritakan keahlianmu')+`<div class="grid3 portfolio-grid">
 
