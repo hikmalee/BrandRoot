@@ -360,7 +360,15 @@ onboarding:()=>{const s=S.slide;
   `<div class="float" style="background:var(--bg2);left:6px;right:40px;top:30px;transform:rotate(-3deg)">${['Pilih paket','Isi brief','Bayar aman'].map((t,i)=>`<div class="row" style="padding:7px 0"><span class="tag lime">${i+1}</span>${t}</div>`).join('')}</div><div class="float" style="background:var(--lime);color:var(--ink);right:4px;bottom:14px;transform:rotate(6deg)"><b>Pesanan diterima ✓</b></div>`,
   `<div class="float" style="background:var(--lime);color:var(--ink);left:10px;right:10px;top:40px"><b>Kontrak 6 bulan</b><div class="big">4/6</div><div class="bar" style="background:#1c083333"><i style="width:66%;background:var(--ink)"></i></div></div><div class="float" style="background:var(--bg2);left:40px;right:0;top:182px;transform:rotate(4deg)"><b>Termin 5</b><div class="mut">12 desain per bulan</div></div>`];
  const t=[['Temukan <em>desainer</em> untuk UMKM-mu','Hubungkan usahamu dengan desainer lepas yang paham kebutuhan merek lokal.'],['Pesan desain <em>tanpa ribet</em>','Pilih paket, tulis brief, bayar, lalu pantau progresnya di satu tempat.'],['Tumbuh lewat <em>kerja sama</em> jangka panjang','Kontrak bulanan dengan termin jelas supaya merekmu konsisten.']][s];
- return `<div class="hero onb"><div class="row between"><div class="row"><img class="logo" src="${LOGO}" alt="" width="34" height="34"><b>BrandRoot</b></div><button data-act="skip"><b>Skip</b></button></div><div class="art"><img class="onboard-photo" src="/${['owner-coffee','designer-workspace','portfolio-food'][s]}" alt="Aktivitas UMKM dan desainer" loading="lazy">${arts[s]}</div><div class="big">${t[0]}</div><p style="margin-top:8px">${t[1]}</p><div class="dots">${[0,1,2].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div><div class="row">${s?`<button class="ib" data-act="prevSlide" aria-label="Slide sebelumnya">${ic('back')}</button>`:''}<button class="btn" data-act="nextSlide">${s<2?'Lanjut':'Mulai'}</button></div></div>`;},
+ return `<div class="hero onb"><div class="row between"><div class="row"><img class="logo" src="${LOGO}" alt="" width="34" height="34"><b>BrandRoot</b></div><button data-act="skip"><b>Skip</b></button></div><div class="art">
+  <img
+    class="onboard-photo"
+    src="${['owner-coffee.jpg','designer-workspace.jpg','portfolio-food.jpg'][s]}"
+    alt=""
+    loading="eager"
+  >
+  ${arts[s]}
+</div><div class="big">${t[0]}</div><p style="margin-top:8px">${t[1]}</p><div class="dots">${[0,1,2].map(i=>`<i class="${i<=s?'on':''}"></i>`).join('')}</div><div class="row">${s?`<button class="ib" data-act="prevSlide" aria-label="Slide sebelumnya">${ic('back')}</button>`:''}<button class="btn" data-act="nextSlide">${s<2?'Lanjut':'Mulai'}</button></div></div>`;},
 
 auth:()=>{const reg=S.authTab==='daftar',e=S.authErr;
  return `<div class="body stack" style="padding-top:12px"><div class="center" style="display:flex;flex-direction:column"><img class="logo" src="${LOGO}" alt="Logo BrandRoot" width="92" height="92"><div class="big" style="font-size:22px">${reg?'Buat akun baru':'Selamat datang kembali'}</div><p class="mut">Build Strong Roots. Grow Your Brand.</p></div>
