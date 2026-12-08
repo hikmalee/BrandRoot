@@ -233,11 +233,29 @@ const P={back:'<path d="M15 5l-7 7 7 7"/>',home:'<path d="M3 11l9-8 9 8v10h-6v-6
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 
 /* ilustrasi avatar & karya (digambar dengan kode, bukan foto) */
-function avatar(seed,size=44,cls=''){
- const photos=['designer-dimas','designer-raka','designer-nadia','designer-raka','owner-coffee'];
- const src=`${photos[((seed%5)+5)%5]}.jpg`;
- return `<img class="ava av ${cls}" src="${src}" width="${size}" height="${size}" alt="Foto profil" loading="lazy" style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover">`;
+
+// FOTO PROFIL SETIAP DESIGNER
+function avatar(seed, size=44, cls='') {
+  const designerPhotos = {
+    0: 'designer-dimas.jpg',
+    1: 'designer-raka.jpg',
+    2: 'designer-nadia.jpg',
+    3: 'designer-salsa.jpg'
+  };
+
+  const src = designerPhotos[seed] || 'designer-dimas.jpg';
+
+  return `<img
+    class="ava av ${cls}"
+    src="${src}"
+    width="${size}"
+    height="${size}"
+    alt="Foto profil desainer"
+    loading="lazy"
+    style="width:${size}px;height:${size}px;border-radius:50%;object-fit:cover"
+  >`;
 }
+
 // FOTO PROFIL KHUSUS UMKM
 function businessAvatar(size=44,cls=''){
   return `<img
